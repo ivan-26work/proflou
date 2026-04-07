@@ -1,0 +1,23 @@
+{
+  "name": "ProFlou — Flou d'image intelligent",
+  "short_name": "ProFlou",
+  "description": "Floutez vos images facilement",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0ea5e9",
+  "theme_color": "#0ea5e9",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["photography", "graphics", "utilities"],
+  "lang": "fr",
+  "dir": "ltr",
+  "scope": "./",
+  "display_override": ["window-controls-overlay", "standalone"]
+}

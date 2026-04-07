@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ProFlou — Flou d'image intelligent</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ProFlou">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0ea5e9">
+  <meta name="description" content="Floutez vos images facilement">
+  
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <img src="images/logo.png" alt="ProFlou" class="logo">
+    </div>
+    <div class="header-title">ProFlou</div>
+    <div class="header-right">
+      <button class="header-btn" id="uploadBtn" title="Importer une image">
+        <i class="fas fa-upload"></i>
+      </button>
+      <button class="header-btn" id="downloadBtn" title="Télécharger l'image floutée">
+        <i class="fas fa-download"></i>
+      </button>
+      <input type="file" id="fileInput" accept="image/*" style="display: none;">
+    </div>
+  </div>
+
+  <!-- ZONE D'APERÇU -->
+  <div class="preview-container">
+    <div class="preview-card">
+      <canvas id="canvas" class="preview-canvas"></canvas>
+      <div class="preview-placeholder" id="placeholder">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p>Cliquez sur <i class="fas fa-upload"></i> pour importer une image</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDERS -->
+  <div class="controls-card">
+    <!-- Slider Flou -->
+    <div class="control-group">
+      <div class="control-label">
+        <i class="fas fa-blur"></i>
+        <span>Intensité du flou</span>
+        <span class="control-value" id="blurValue">10px</span>
+      </div>
+      <input type="range" id="blurSlider" class="control-slider" min="0" max="50" step="1" value="10">
+    </div>
+
+    <!-- Slider Contraste -->
+    <div class="control-group">
+      <div class="control-label">
+        <i class="fas fa-adjust"></i>
+        <span>Contraste / Luminosité</span>
+        <span class="control-value" id="contrastValue">100%</span>
+      </div>
+      <input type="range" id="contrastSlider" class="control-slider" min="0" max="200" step="1" value="100">
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <button class="footer-btn" id="resetBtn" title="Réinitialiser">
+      <i class="fas fa-undo-alt"></i>
+      <span>Réinitialiser</span>
+    </button>
+    <button class="footer-btn" id="infoBtn" title="Informations">
+      <i class="fas fa-info-circle"></i>
+      <span>Informations</span>
+    </button>
+  </div>
+
+</div>
+
+<!-- MODALE INFO -->
+<div class="modal" id="infoModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3><img src="images/logo.png" alt="ProFlou" class="modal-logo"> ProFlou</h3>
+      <button class="modal-close" id="closeModalBtn"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <p><i class="fas fa-blur"></i> Ajustez l'intensité du flou</p>
+      <p><i class="fas fa-adjust"></i> Ajustez le contraste/luminosité</p>
+      <p><i class="fas fa-upload"></i> Importez une image</p>
+      <p><i class="fas fa-download"></i> Téléchargez le résultat</p>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn" id="closeModalFooterBtn">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
